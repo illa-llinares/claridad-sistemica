@@ -1,8 +1,8 @@
 const english={
  "bookWhatsApp": "Book via WhatsApp",
  "bookEmail": "Book by email",
- "privacyContactNotice": "By contacting me via WhatsApp or email, you accept the",
- "privacyContactPurpose": " applicable to the processing of your data to handle your request.",
+ "privacyContactNotice": "Illa Llinares Senon uses your details to respond to enquiries and manage bookings. See the",
+ "privacyContactPurpose": ".",
  "privacyContactRightsLabel": "Rights:",
  "privacyContactRights": "You may withdraw consent where applicable and exercise your rights of access, rectification, erasure, objection, restriction and portability at legal@illallinares.com.",
  "privacyPolicy": "Privacy Policy",
