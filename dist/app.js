@@ -1,5 +1,7 @@
 const english={
- "privacyContactNotice": "By booking a session or contacting me on WhatsApp, you accept the",
+ "bookWhatsApp": "Book via WhatsApp",
+ "bookEmail": "Book by email",
+ "privacyContactNotice": "By contacting me via WhatsApp or email, you accept the",
  "privacyContactPurpose": " applicable to the processing of your data to handle your request.",
  "privacyContactRightsLabel": "Rights:",
  "privacyContactRights": "You may withdraw consent where applicable and exercise your rights of access, rectification, erasure, objection, restriction and portability at legal@illallinares.com.",
@@ -17,8 +19,6 @@ const english={
  "navTop": "Back to top",
  "navBook": "Book",
  "emailContact": "Email",
- "contactPrompt": "Have a question?",
- "contactLink": "Message me on WhatsApp",
  "brandHeaderByline": "with <span class=\"professional-name\">Illa Llinares</span>",
  "brandByline": "with Illa Llinares",
  "brandName": "Systemic Clarity",
@@ -26,9 +26,9 @@ const english={
  "step4Title": "Clarity",
  "step4": "You leave with a clear inner picture and an unobstructed direction. No extra tasks or endless processes.",
  "taxNote": "VAT included",
- "paymentNote": "Online booking and payment through an external link will be available soon.",
- "faq8Q": "How do I pay for my session?",
- "faq8A": "Online booking will be available soon. Once it is active, you will be able to book and pay for your chosen service through an external platform. You will find the available payment options there. If you have any questions before booking, you can message me on WhatsApp.",
+ "paymentNote": "Message me on WhatsApp or send me an email to arrange a time for your session.",
+ "faq8Q": "How do I book and pay for sessions?",
+ "faq8A": "Message me on WhatsApp or email me. Let me know whether you’d like a single session or the four-session package and what times work for you. I’ll get back to you to agree on a date and explain how to pay.",
  "faq6Q": "How soon will I see results?",
  "faq6A": "The intervention is immediate. We are not looking for endless analysis, but for shifts in clarity that begin to settle from the first session.",
  "faq7Q": "Is this for my personal life or my professional life?",
@@ -76,7 +76,6 @@ const english={
  "firstDescription": "A session to explore the origin of a pattern you have been repeating for years. We identify what keeps it in place and work with its underlying cause to unblock it, step out of the cycle and make room for a different way of living.",
  "firstDuration": "90 minutes · Individual online session",
  "firstIncludes": "Define the focus. Read the system.<br>Gain clarity.",
- "firstCta": "Book your Session",
  "sessionNote": "Sessions in Spanish, English or Catalan.",
  "faqEyebrow": "BEFORE YOU TAKE THE STEP",
  "faqTitle": "No added <br>uncertainty.",
@@ -92,14 +91,12 @@ const english={
  "faq5A": "Spanish, English or Catalan. Choose the language in which you can best express your situation.",
  "closingTitle": "Zero Friction.",
  "closingDescription": "Your time is your most valuable resource. If it’s time to hand back what isn’t yours, let’s talk.",
- "closingCta": "Schedule my Clarity Session",
  "footerNote": "Clarity to let go. Space to live.",
  "packTitle": "Deepening Sessions",
  "packDescription": "Space to explore what matters to you and transform recurring patterns. Four sessions to work on one theme or different topics, with continuity and at your own pace.",
  "packOffer": "Holiday special",
  "packDuration": "4 sessions of 90 minutes · Individual online sessions",
  "packIncludes": "One theme or different topics.<br>A space for continuity, just for you.",
- "packCta": "Book Deepening Sessions",
  "faqApproachQ": "Which tools do you use in the sessions?",
  "faqApproachA": "My approach combines systemic coaching and energy work with family constellations. I choose the tool according to your needs and what emerges in each meeting; we do not follow a fixed script. Every session is unique. That is where we make magic: listening, connecting and helping you see what holds you back from a different perspective.",
  "packPromo": "Promotion until 6 January 2027",
@@ -107,9 +104,7 @@ const english={
  "packTerms": "Use your four sessions within 12 months of purchase."
 };
 const nodes=[...document.querySelectorAll('[data-t]')];const spanish=Object.fromEntries(nodes.map(n=>[n.dataset.t,n.innerHTML]));let language='es';
-// Set these to the owner's verified booking links when provided.
-const bookingLinks={first:'',pack:''}; // Add the owner's verified HTTPS booking/payment URL for each service here.
-function setLanguage(lang){language=lang;document.querySelectorAll("[data-privacy-link]").forEach(a=>a.href=lang==='en'?'privacy-policy.html':'politica-privacidad.html');document.querySelectorAll('[data-legal-link]').forEach(a=>a.href=lang==='en'?'legal-notice.html':'aviso-legal.html');document.documentElement.lang=lang;document.title=(lang==='en'?'Systemic Consulting and Online Constellations':'Consultoría Sistémica y Constelaciones Online')+' | Illa Llinares';document.querySelector('header .brand').setAttribute('aria-label',(lang==='en'?'Systemic Clarity with Illa Llinares':'Claridad Sistémica con Illa Llinares'));nodes.forEach(n=>n.innerHTML=(lang==='en'?english:spanish)[n.dataset.t]);document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));document.querySelector('.portrait img').alt=lang==='en'?'Portrait of Illa Llinares':'Retrato de Illa Llinares';document.querySelector('.booking-notice').hidden=true;document.querySelector('meta[name="description"]').content=lang==='en'?'Systemic Consulting with Illa Llinares. Individual online systemic coaching and family constellations to explore blocks, recurring patterns and burdens. Single sessions or a 4-session package.':'Coaching sistémico y constelaciones familiares online con Illa Llinares. Libérate de bloqueos, patrones que se repiten y cargas. Sesión individual o pack de 4.';updatePackOffer();configureBookingButtons();try{localStorage.setItem('systemic-clarity-language',lang)}catch{}}
+function setLanguage(lang){language=lang;document.querySelectorAll("[data-privacy-link]").forEach(a=>a.href=lang==='en'?'privacy-policy.html':'politica-privacidad.html');document.querySelectorAll('[data-legal-link]').forEach(a=>a.href=lang==='en'?'legal-notice.html':'aviso-legal.html');document.documentElement.lang=lang;document.title=(lang==='en'?'Systemic Consulting and Online Constellations':'Consultoría Sistémica y Constelaciones Online')+' | Illa Llinares';document.querySelector('header .brand').setAttribute('aria-label',(lang==='en'?'Systemic Clarity with Illa Llinares':'Claridad Sistémica con Illa Llinares'));nodes.forEach(n=>n.innerHTML=(lang==='en'?english:spanish)[n.dataset.t]);document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));document.querySelector('.portrait img').alt=lang==='en'?'Portrait of Illa Llinares':'Retrato de Illa Llinares';document.querySelector('meta[name="description"]').content=lang==='en'?'Systemic Consulting with Illa Llinares. Individual online systemic coaching and family constellations to explore blocks, recurring patterns and burdens. Single sessions or a 4-session package.':'Coaching sistémico y constelaciones familiares online con Illa Llinares. Libérate de bloqueos, patrones que se repiten y cargas. Sesión individual o pack de 4.';updatePackOffer();updateBookingEmails();try{localStorage.setItem('systemic-clarity-language',lang)}catch{}}
 // The Christmas offer includes 6 January in the site's Europe/Madrid time zone.
 function updatePackOffer(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -123,16 +118,14 @@ function updatePackOffer(){
 updatePackOffer();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updatePackOffer()});
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
-const bookingLabels={firstCta:{es:'Reserva tu Sesión',en:'Book your Session'},packCta:{es:'Reserva tus Sesiones de Profundización',en:'Book Deepening Sessions'},closingCta:{es:'Agendar mi Sesión de Claridad',en:'Schedule my Clarity Session'}};
-function configureBookingButtons(){
- document.querySelectorAll('.booking').forEach(button=>{
-  const ready=Boolean(bookingLinks[button.dataset.session]);
-  button.disabled=!ready;
-  button.textContent=ready?bookingLabels[button.dataset.t][language]:(language==='en'?'Online booking coming soon':'Reserva online próximamente');
+function updateBookingEmails(){
+ const subjects=language==='en'
+  ? {first:'Booking a Systemic Clarity Session',pack:'Booking the four-session package',general:'Session booking'}
+  : {first:'Reserva de una sesión de claridad sistémica',pack:'Reserva del pack de cuatro sesiones',general:'Reserva de sesión'};
+ document.querySelectorAll('[data-booking-email]').forEach(link=>{
+  link.href='mailto:connect@illallinares.com?subject='+encodeURIComponent(subjects[link.dataset.bookingEmail]);
  });
 }
-configureBookingButtons();
-document.querySelectorAll('.booking').forEach(b=>b.addEventListener('click',event=>{event.preventDefault();const url=bookingLinks[b.dataset.session];if(url){window.location.assign(url);return}const notice=document.querySelector('.booking-notice');notice.textContent=language==='en'?'The booking calendar is not connected yet. No booking or payment has been made.':'La agenda de reservas todavía no está conectada. No se ha realizado ninguna reserva ni ningún pago.';notice.hidden=false;notice.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});}));
 const requestedLanguage=new URLSearchParams(location.search).get('lang');if(requestedLanguage==='en'||requestedLanguage==='es'){setLanguage(requestedLanguage)}else{try{if(localStorage.getItem('systemic-clarity-language')==='en')setLanguage('en')}catch{}}
 document.querySelector('#year').textContent=new Date().getFullYear();
 
