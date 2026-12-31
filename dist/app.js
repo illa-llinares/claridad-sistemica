@@ -1,8 +1,8 @@
 const english={
  "bookWhatsApp": "Book via WhatsApp",
  "bookEmail": "Book by email",
- "privacyContactNotice": "Illa Llinares Senon uses your details to respond to enquiries and manage bookings. See the",
- "privacyContactPurpose": ".",
+ "privacyContactNotice": "By contacting me via WhatsApp or email, you accept the",
+ "privacyContactPurpose": " applicable to the processing of your data to handle your request.",
  "privacyContactRightsLabel": "Rights:",
  "privacyContactRights": "You may withdraw consent where applicable and exercise your rights of access, rectification, erasure, objection, restriction and portability at legal@illallinares.com.",
  "privacyPolicy": "Privacy Policy",
@@ -94,22 +94,22 @@ const english={
  "footerNote": "Clarity to let go. Space to live.",
  "packTitle": "Deepening Sessions",
  "packDescription": "Space to explore what matters to you and transform recurring patterns. Four sessions to work on one theme or different topics, with continuity and at your own pace.",
- "packOffer": "Holiday special",
+ "packOffer": "Launch special",
  "packDuration": "4 sessions of 90 minutes · Individual online sessions",
  "packIncludes": "One theme or different topics.<br>A space for continuity, just for you.",
  "faqApproachQ": "Which tools do you use in the sessions?",
  "faqApproachA": "My approach combines systemic coaching and energy work with family constellations. I choose the tool according to your needs and what emerges in each meeting; we do not follow a fixed script. Every session is unique. That is where we make magic: listening, connecting and helping you see what holds you back from a different perspective.",
- "packPromo": "Promotion until 6 January 2027",
+ "packPromo": "Promotion until 31 January 2027",
  "packFuture": "Regular price: <s>€540</s>",
  "packTerms": "Use your four sessions within 12 months of purchase."
 };
 const nodes=[...document.querySelectorAll('[data-t]')];const spanish=Object.fromEntries(nodes.map(n=>[n.dataset.t,n.innerHTML]));let language='es';
 function setLanguage(lang){language=lang;document.querySelectorAll("[data-privacy-link]").forEach(a=>a.href=lang==='en'?'privacy-policy.html':'politica-privacidad.html');document.querySelectorAll('[data-legal-link]').forEach(a=>a.href=lang==='en'?'legal-notice.html':'aviso-legal.html');document.documentElement.lang=lang;document.title=(lang==='en'?'Systemic Consulting and Online Constellations':'Consultoría Sistémica y Constelaciones Online')+' | Illa Llinares';document.querySelector('header .brand').setAttribute('aria-label',(lang==='en'?'Systemic Clarity with Illa Llinares':'Claridad Sistémica con Illa Llinares'));nodes.forEach(n=>n.innerHTML=(lang==='en'?english:spanish)[n.dataset.t]);document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));document.querySelector('.portrait img').alt=lang==='en'?'Portrait of Illa Llinares':'Retrato de Illa Llinares';document.querySelector('meta[name="description"]').content=lang==='en'?'Systemic Consulting with Illa Llinares. Individual online systemic coaching and family constellations to explore blocks, recurring patterns and burdens. Single sessions or a 4-session package.':'Coaching sistémico y constelaciones familiares online con Illa Llinares. Libérate de bloqueos, patrones que se repiten y cargas. Sesión individual o pack de 4.';updatePackOffer();updateBookingEmails();try{localStorage.setItem('systemic-clarity-language',lang)}catch{}}
-// The Christmas offer includes 6 January in the site's Europe/Madrid time zone.
+// The launch offer includes 31 January in the site's Europe/Madrid time zone.
 function updatePackOffer(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const date=Object.fromEntries(parts.map(p=>[p.type,p.value]));
- const launch=[date.year,date.month,date.day].join('-')<='2027-01-06';
+ const launch=[date.year,date.month,date.day].join('-')<='2027-01-31';
  document.querySelector('.pack-price').textContent=launch?'480':'540';
  document.querySelector('[data-t="packOffer"]').hidden=!launch;
  document.querySelector('[data-t="packPromo"]').hidden=!launch;
